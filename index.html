@@ -223,6 +223,32 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--clay2)
 .medal.on .m{background:var(--gold);color:#1c1611;border-color:#1c1611}
 .medal small{display:block;color:var(--mut);font-size:13px}
 footer{border-top:4px solid #1c1611;padding:22px max(4vw,16px);font-size:14px;color:var(--mut)}
+/* MyKivos Learning footer: συμπαγές, στο φυσικό τέλος της σελίδας, χρώματα από το θέμα της τάξης */
+footer.mkl{padding:14px max(4vw,16px) 12px;line-height:1.45}
+.mkl-in{display:grid;gap:8px}
+.mkl p{margin:0}
+.mkl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.mkl-ded{display:flex;align-items:center;gap:10px}
+.mkl-ded b,.mkl-name{display:block;color:var(--ink);font:700 15px/1.3 Comfortaa,Commissioner,system-ui,sans-serif}
+.mkl-ded small,.mkl-org small{display:block;font-size:13px;color:var(--mut)}
+.mkl-heart{flex:none;width:22px;height:auto;transform-origin:50% 60%;animation:mkl-beat 2.4s ease-in-out infinite}
+.mkl-heart .h{fill:#d8432f}.mkl-heart .hi{fill:#ff8a73}.mkl-heart .lo{fill:#a92c1e}
+@keyframes mkl-beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(.98)}45%{transform:scale(1.05)}}
+.mkl-org{display:flex;align-items:center;gap:12px;text-align:end}
+.mkl-kivos{flex:none;display:flex;align-items:center;justify-content:center;width:108px;height:42px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:8px}
+.mkl-kivos img{display:block;width:100px;height:auto;max-width:none;transform:translateY(2px)}
+.mkl-kivos:hover{border-color:var(--clay)}
+.mkl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+.mkl-bar nav{display:flex;flex-wrap:wrap;gap:2px 16px}
+.mkl a{color:inherit;text-underline-offset:3px}
+.mkl-bar a{display:inline-block;padding:6px 0;font-weight:600;color:var(--clay2)}
+.mkl a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.mkl-info{font-size:12.5px;display:grid;gap:2px}
+.mkl-info a{color:var(--clay2)}
+.mkl-sym{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;margin-inline-end:.35em}.mkl-sym .b1{fill:var(--ink)}.mkl-sym .b2{fill:#14957f}.mkl-sym .b3{fill:#e5533d}.mkl-sym .b4{fill:#f4a51c}
+.mkl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:640px){.mkl-org{text-align:start;flex-direction:row-reverse;justify-content:flex-end;align-items:flex-start}.mkl-kivos{width:92px;height:36px}.mkl-kivos img{width:86px}}
+@media(prefers-reduced-motion:reduce){.mkl-heart{animation:none}}
 #toast{position:fixed;top:84px;left:50%;transform:translate(-50%,-20px);background:var(--gold);color:#1c1611;border:2px solid #1c1611;font-weight:700;padding:10px 18px;border-radius:14px;z-index:45;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(440px,calc(100vw - 32px));background:#1c1611;color:#f4e8d4;border:3px solid var(--clay);border-radius:18px;padding:14px 18px;z-index:44}
@@ -368,7 +394,16 @@ const prio=(list,n)=>shuffle([...shuffle(list.filter(q=>S.mk[q.id])),...shuffle(
 function stop(){if(B&&B.timer)clearInterval(B.timer);B=null;hidePop()}
 function hidePop(){$('#pop').classList.add('hidden')}
 function showName(k){const p=$('#pop');p.innerHTML=`<b>${esc(k)}</b><span>${esc(DICT[k]||'')}</span>`;p.classList.remove('hidden');sfx('tap')}
-const foot=()=>`<footer><div class="wrap"><p>Πηγές: <a href="${esc(C.page)}" target="_blank" rel="noopener">Βιβλίο μαθητή, ${esc(C.chapshort)}</a>${(gradeOf(C.g).links||[]).map(([t,u])=>` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</p><p>Οι ερωτήσεις είναι επανάληψη με βάση το σχολικό βιβλίο, όχι επίσημο διαγώνισμα. Οι εικόνες φορτώνουν απευθείας από το ebooks.edu.gr. Η πρόοδος αποθηκεύεται μόνο σε αυτή τη συσκευή.</p></div></footer>`;
+/* MyKivos Learning: κοινό compact footer. Οι πηγές κάθε ενότητας μένουν όπως ήταν, κάτω από την υπογραφή.
+   LEARN.hub: όταν δημοσιευθεί το learn.mykivos.gr, μπαίνει εδώ και εμφανίζεται ο σύνδεσμος «Όλα τα παιχνίδια». */
+const LEARN={hub:'',maths:'https://maths.mykivos.gr/',shop:'https://www.mykivos.gr/product-category/vivlia/voithimata/dimotio/',kivos:'https://www.mykivos.gr/'};
+const NEWTAB='<span class="mkl-sr"> (ανοίγει σε νέα καρτέλα)</span>';
+const brandFoot=info=>`<footer class="mkl"><div class="wrap mkl-in">
+<div class="mkl-row"><p class="mkl-ded"><svg class="mkl-heart" viewBox="0 0 7 6" width="22" height="19" aria-hidden="true" shape-rendering="crispEdges"><path class="h" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/><rect class="hi" x="1" y="1" width="1" height="1"/><rect class="hi" x="2" y="0" width="1" height="1"/><path class="lo" d="M6 2h1v1H6v1H5v1H4v1H3V5h1V4h1V3h1z"/></svg><span><b lang="en">Built for Bill. Unlocked for everyone.</b><small>Η μάθηση γίνεται παιχνίδι.</small></span></p>
+<div class="mkl-org"><p><b class="mkl-name"><svg class="mkl-sym" viewBox="0 0 100 100" width="18" height="18" aria-hidden="true"><rect class="b1" x="6" y="56" width="38" height="38" rx="7"/><rect class="b2" x="50" y="56" width="38" height="38" rx="7"/><rect class="b3" x="50" y="12" width="38" height="38" rx="7"/><rect class="b4" x="20" y="24" width="22" height="22" rx="5"/></svg>MyKivos Learning</b><small>Μια εκπαιδευτική πρωτοβουλία του βιβλιοχαρτοπωλείου ΚΥΒΟΣ – Καλοχώρι.</small></p><a class="mkl-kivos" href="${LEARN.kivos}" target="_blank" rel="noopener"><img src="./kivos.webp" alt="ΚΥΒΟΣ" width="112" height="84" loading="lazy" decoding="async">${NEWTAB}</a></div></div>
+<div class="mkl-bar"><nav aria-label="MyKivos Learning">${LEARN.hub?`<a href="${LEARN.hub}">Όλα τα εκπαιδευτικά παιχνίδια</a>`:''}<a href="${LEARN.maths}" target="_blank" rel="noopener">Μαθηματικά Γ΄ ↗${NEWTAB}</a><a href="${LEARN.shop}" target="_blank" rel="noopener">Σχολικά βοηθήματα ↗${NEWTAB}</a></nav><span>© 2026 MyKivos Learning</span></div>
+<div class="mkl-info">${info}</div></div></footer>`;
+const foot=()=>brandFoot(`<p>Πηγές: <a href="${esc(C.page)}" target="_blank" rel="noopener">Βιβλίο μαθητή, ${esc(C.chapshort)}</a>${(gradeOf(C.g).links||[]).map(([t,u])=>` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</p><p>Οι ερωτήσεις είναι επανάληψη με βάση το σχολικό βιβλίο, όχι επίσημο διαγώνισμα. Οι εικόνες φορτώνουν απευθείας από το ebooks.edu.gr. Η πρόοδος αποθηκεύεται μόνο σε αυτή τη συσκευή.</p>`);
 function laurel(p){let s='';for(const side of [-1,1])for(let k=0;k<8;k++){const deg=side<0?120+k*16:60-k*16,a=deg*Math.PI/180,x=(95+Math.cos(a)*72).toFixed(1),y=(95+Math.sin(a)*72).toFixed(1);s+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="5" transform="rotate(${deg+90+side*25} ${x} ${y})" fill="var(--olive)"/>`}const C=2*Math.PI*52;return `<svg viewBox="0 0 190 190" role="img" aria-label="${p}%">${s}<circle cx="95" cy="95" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="95" cy="95" r="52" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 95 95)"/><text x="95" y="104" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="30" fill="currentColor">${p}%</text></svg>`}
 
 /* ---------- ΑΡΧΙΚΗ ---------- */
@@ -534,7 +569,7 @@ const nxt=cs.find(c=>cstat(c).st<c.n)||cs.find(c=>cstat(c).gd<c.n);
 const parts=[...new Set(cs.map(c=>c.part||''))];
 render(`<section class="band hero"><div class="wrap"><button class="btn ghost sm" data-act="hub">← Όλες οι τάξεις</button><h1 style="margin-top:14px">${esc(G.name)} Δημοτικού <span class="v2">${esc(G.book)}</span></h1><p class="lead">${esc(G.sub)}</p>${bar(x.pct)}<div class="chips"><div class="chip2"><b>${x.pct}%</b>ολοκλήρωση της τάξης</div><div class="chip2"><b>${x.st}/${x.n} ★</b>αστέρια</div><div class="chip2"><b>${x.gd}/${x.n} ★</b>χρυσά αστέρια</div><div class="chip2"><b>${esc(r.name)}</b>${x.xp} XP${r.next?' · '+(r.next-x.xp)+' ως τον επόμενο βαθμό':''}</div><div class="chip2"><b>${x.mk}</b>λάθη για επανάληψη</div></div><div class="row">${last?`<button class="btn gold" data-act="course" data-v="${last.id}">Συνέχισε: ${esc(last.t)}</button>`:''}${nxt&&(!last||nxt.id!==last.id)?`<button class="btn${last?'':' gold'}" data-act="course" data-v="${nxt.id}">${last?'Επόμενη':'Ξεκίνα'}: ${esc(nxt.t)}</button>`:''}</div></div></section>
 ${parts.map(p=>`<section class="band"><div class="wrap">${p?`<h2>${esc(p)}</h2>`:''}<div class="ccards">${cs.filter(c=>(c.part||'')===p).map(c=>{const s=cstat(c);return`<button class="ccard" data-act="course" data-v="${c.id}"><span class="disc">${c.hero?`<svg viewBox="0 0 200 140" aria-hidden="true"><g fill="#1c1611">${c.hero}</g></svg>`:''}</span><span class="num">${esc(c.chapshort)}</span><b>${esc(c.t)}</b><small>${esc(c.s||'')}</small>${bar(s.pct)}<span class="st">★ ${s.st}/${c.n} · <span class="g">★</span> ${s.gd}/${c.n} · ${s.pct}%</span></button>`}).join('')}</div></div></section>`).join('')}`+hubFoot())}
-const hubFoot=()=>`<footer><div class="wrap"><p>Οι ερωτήσεις είναι επανάληψη με βάση τα σχολικά βιβλία του ebooks.edu.gr, όχι επίσημο διαγώνισμα. Οι εικόνες προέρχονται από τα ψηφιακά σχολικά βιβλία και φορτώνουν απευθείας από το ebooks.edu.gr. Η πρόοδος αποθηκεύεται μόνο σε αυτή τη συσκευή.</p></div></footer>`;
+const hubFoot=()=>brandFoot(`<p>Οι ερωτήσεις είναι επανάληψη με βάση τα σχολικά βιβλία του ebooks.edu.gr, όχι επίσημο διαγώνισμα. Οι εικόνες προέρχονται από τα ψηφιακά σχολικά βιβλία και φορτώνουν απευθείας από το ebooks.edu.gr. Η πρόοδος αποθηκεύεται μόνο σε αυτή τη συσκευή.</p>`);
 async function course(id){const c=MAN.find(x=>x.id===id);if(!c)return hub();stop();render('<section class="band"><div class="narrowc"><p class="muted">Φόρτωση…</p></div></section>');
 let d=CACHE[id];if(!d){try{const r=await fetch('data/'+id+'.json');if(!r.ok)throw 0;d=CACHE[id]=await r.json()}catch(e){render(`<section class="band"><div class="narrowc"><button class="btn ghost sm" data-act="hub">← Τάξεις</button><h1 class="h">Δεν φόρτωσε η ενότητα</h1><p>Άνοιξε την εφαρμογή από τη διεύθυνσή της στο διαδίκτυο (όχι ως αρχείο) και ξαναδοκίμασε.</p></div></section>`);return}}
 useCourse(c,d);PR.last[c.g]=c.id;saveP();home()}
