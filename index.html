@@ -396,7 +396,7 @@ function hidePop(){$('#pop').classList.add('hidden')}
 function showName(k){const p=$('#pop');p.innerHTML=`<b>${esc(k)}</b><span>${esc(DICT[k]||'')}</span>`;p.classList.remove('hidden');sfx('tap')}
 /* MyKivos Learning: κοινό compact footer. Οι πηγές κάθε ενότητας μένουν όπως ήταν, κάτω από την υπογραφή.
    LEARN.hub: όταν δημοσιευθεί το learn.mykivos.gr, μπαίνει εδώ και εμφανίζεται ο σύνδεσμος «Όλα τα παιχνίδια». */
-const LEARN={hub:'',maths:'https://maths.mykivos.gr/',shop:'https://www.mykivos.gr/product-category/vivlia/voithimata/dimotio/',kivos:'https://www.mykivos.gr/'};
+const LEARN={hub:'https://learn.mykivos.gr/',maths:'https://maths.mykivos.gr/',shop:'https://www.mykivos.gr/product-category/vivlia/voithimata/dimotio/',kivos:'https://www.mykivos.gr/'};
 const NEWTAB='<span class="mkl-sr"> (ανοίγει σε νέα καρτέλα)</span>';
 const brandFoot=info=>`<footer class="mkl"><div class="wrap mkl-in">
 <div class="mkl-row"><p class="mkl-ded"><svg class="mkl-heart" viewBox="0 0 7 6" width="22" height="19" aria-hidden="true" shape-rendering="crispEdges"><path class="h" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/><rect class="hi" x="1" y="1" width="1" height="1"/><rect class="hi" x="2" y="0" width="1" height="1"/><path class="lo" d="M6 2h1v1H6v1H5v1H4v1H3V5h1V4h1V3h1z"/></svg><span><b lang="en">Built for Bill. Unlocked for everyone.</b><small>Η μάθηση γίνεται παιχνίδι.</small></span></p>
@@ -553,7 +553,7 @@ PR.last=PR.last||{};
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
 /* ---------- ΜΕΤΑΦΟΡΑ ΠΡΟΟΔΟΥ (github.io → history.mykivos.gr) ---------- */
 /* MOVE.on: γίνεται true όταν το history.mykivos.gr είναι live. Μέχρι τότε δεν εμφανίζεται τίποτα. */
-const MOVE={on:false,to:'https://history.mykivos.gr/',old:/(^|\.)github\.io$/i};
+const MOVE={on:true,to:'https://history.mykivos.gr/',old:/(^|\.)github\.io$/i};
 const XKEYS=()=>[PKEY,...MAN.map(c=>c.key)];
 const ONOLD=MOVE.old.test(location.hostname);
 const hasData=()=>XKEYS().some(k=>{try{return localStorage.getItem(k)!=null}catch(e){return false}});
