@@ -525,7 +525,7 @@ function reset(v,el){if(!el.dataset.armed){el.dataset.armed='1';el.textContent='
 function newplayer(v,el){if(!el.dataset.armed){el.dataset.armed='1';el.textContent='Σίγουρα; Θα σβηστεί όλη η πρόοδος. Πάτα ξανά';return}const snd=S.snd;MAN.forEach(c=>{try{localStorage.removeItem(c.key)}catch(e){}});PR={name:'',g:'m',title:'',voc:'',snd,last:{}};saveP();S=FRESH();S.snd=snd;lastRank=0;leaveCourse();setup(true)}
 
 /* ---------- ΟΝΟΜΑ ΠΑΙΚΤΗ ---------- */
-function setup(first){stop();render(`<section class="band hero"><div class="wrap hgrid"><div>${first?'':back()}<h1 style="margin-top:${first?0:14}px">${first?(C.welcome||'Καλώς ήρθες!'):'Το όνομά σου'}</h1><p class="lead">${setupLead()}</p><form id="nf" class="nform" autocomplete="off"><label for="nmi">Το όνομά μου</label><input id="nmi" value="${esc(S.name||'')}" placeholder="π.χ. Μαρία" maxlength="24"><fieldset class="gsel"><legend>Είμαι</legend><label><input type="radio" name="gg" value="m"${S.g!=='f'?' checked':''}> αγόρι</label><label><input type="radio" name="gg" value="f"${S.g==='f'?' checked':''}> κορίτσι</label></fieldset><p class="prev">Ο τίτλος σου: <b id="tprev">${esc(S.title||'…')}</b></p><details><summary>Διόρθωσε τον τίτλο ή πώς να σε φωνάζω</summary><label for="tti">Τίτλος</label><input id="tti" value="${esc(S.title||'')}"${S.title?' data-t="1"':''}><label for="vci">Πώς να σε φωνάζω, π.χ. «Μπράβο, Γιώργο!»</label><input id="vci" value="${esc(S.voc||'')}"${S.voc?' data-t="1"':''}></details><div class="row"><button class="btn gold" type="submit">${first?'Ξεκίνα την αποστολή':'Αποθήκευση'}</button></div>${first?'':'<p class="muted">Παίζει άλλο παιδί σε αυτή τη συσκευή; Με νέο παίκτη η πρόοδος ξεκινά από την αρχή.</p><div><button class="btn ghost sm" type="button" data-act="newplayer">Νέος παίκτης από την αρχή</button></div>'}</form></div>${art('hero','herofig')}</div></section>`);setupPrev()}
+function setup(first){stop();render(`<section class="band hero"><div class="wrap hgrid"><div>${first?'':back()}<h1 style="margin-top:${first?0:14}px">${first?(C.welcome||'Καλώς ήρθες!'):'Το όνομά σου'}</h1><p class="lead">${setupLead()}</p><form id="nf" class="nform" autocomplete="off"><label for="nmi">Το όνομά μου</label><input id="nmi" value="${esc(S.name||'')}" placeholder="π.χ. Μαρία" maxlength="24"><fieldset class="gsel"><legend>Είμαι</legend><label><input type="radio" name="gg" value="m"${S.g!=='f'?' checked':''}> αγόρι</label><label><input type="radio" name="gg" value="f"${S.g==='f'?' checked':''}> κορίτσι</label></fieldset><p class="prev">Ο τίτλος σου: <b id="tprev">${esc(S.title||'…')}</b></p><details><summary>Διόρθωσε τον τίτλο ή πώς να σε φωνάζω</summary><label for="tti">Τίτλος</label><input id="tti" value="${esc(S.title||'')}"${S.title?' data-t="1"':''}><label for="vci">Πώς να σε φωνάζω, π.χ. «Μπράβο, Γιώργο!»</label><input id="vci" value="${esc(S.voc||'')}"${S.voc?' data-t="1"':''}></details><div class="row"><button class="btn gold" type="submit">${first?'Ξεκίνα την αποστολή':'Αποθήκευση'}</button></div>${first&&!ONOLD?'<p class="muted" style="margin-top:14px">Έπαιζες ήδη στο παλιό site; <button class="btn ghost sm" type="button" data-act="xcode">Έχω κωδικό μεταφοράς</button></p>':''}${first?'':'<p class="muted">Παίζει άλλο παιδί σε αυτή τη συσκευή; Με νέο παίκτη η πρόοδος ξεκινά από την αρχή.</p><div><button class="btn ghost sm" type="button" data-act="newplayer">Νέος παίκτης από την αρχή</button></div>'}</form></div>${art('hero','herofig')}</div></section>`);setupPrev()}
 function setupPrev(){const n=$('#nmi'),t=$('#tti'),c=$('#vci');if(!n)return;const g=(document.querySelector('[name=gg]:checked')||{}).value||'m',nm=n.value.trim();if(!t.dataset.t)t.value=nm?'Η αποστολή '+(g==='f'?'της ':'του ')+genOf(nm,g):'';if(!c.dataset.t)c.value=vocOf(nm,g);$('#tprev').textContent=t.value||'…'}
 function saveName(){const nm=$('#nmi').value.trim();if(!nm){shakeEl($('#nmi'));$('#nmi').focus();return}const g=(document.querySelector('[name=gg]:checked')||{}).value||'m';S.name=nm;S.g=g;S.title=$('#tti').value.trim()||('Η αποστολή '+(g==='f'?'της ':'του ')+genOf(nm,g));S.voc=$('#vci').value.trim()||vocOf(nm,g);PR.name=S.name;PR.g=S.g;PR.title=S.title;PR.voc=S.voc;saveP();save();sfx('win');CID?home():hub();toast('Καλή επιτυχία, '+S.voc+'!')}
 
@@ -551,6 +551,46 @@ let PR=rd(PKEY);
 if(!PR){PR={name:'',g:'m',title:'',voc:'',snd:1,last:{}};for(const k of LEGACY){const h=rd(k);if(h&&h.name){PR.name=h.name;PR.g=h.g||'m';PR.title=h.title||'';PR.voc=h.voc||h.name;break}}}
 PR.last=PR.last||{};
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};
+/* ---------- ΜΕΤΑΦΟΡΑ ΠΡΟΟΔΟΥ (github.io → history.mykivos.gr) ---------- */
+/* MOVE.on: γίνεται true όταν το history.mykivos.gr είναι live. Μέχρι τότε δεν εμφανίζεται τίποτα. */
+const MOVE={on:false,to:'https://history.mykivos.gr/',old:/(^|\.)github\.io$/i};
+const XKEYS=()=>[PKEY,...MAN.map(c=>c.key)];
+const ONOLD=MOVE.old.test(location.hostname);
+const hasData=()=>XKEYS().some(k=>{try{return localStorage.getItem(k)!=null}catch(e){return false}});
+const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}};
+const zpipe=async(u8,S)=>new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(S)).arrayBuffer());
+async function xExport(){const d={};XKEYS().forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)d[k]=v}catch(e){}});
+const raw=new TextEncoder().encode(JSON.stringify({v:1,t:Date.now(),d}));
+if(typeof CompressionStream==='function'){try{return 'z'+b64u.enc(await zpipe(raw,new CompressionStream('deflate-raw')))}catch(e){}}
+return 'j'+b64u.enc(raw)}
+async function xDecode(code){code=String(code||'').trim();const m=code.match(/mkl-import=([A-Za-z0-9_-]+)/);if(m)code=m[1];
+if(!/^[zj][A-Za-z0-9_-]+$/.test(code))throw new Error('format');let u=b64u.dec(code.slice(1));
+if(code[0]==='z'){if(typeof DecompressionStream!=='function')throw new Error('browser');u=await zpipe(u,new DecompressionStream('deflate-raw'))}
+const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.v!==1||!o.d||typeof o.d!=='object')throw new Error('format');
+const ok=new Set(XKEYS()),out={};for(const [k,v] of Object.entries(o.d)){if(!ok.has(k)||typeof v!=='string'||v.length>500000)continue;try{const p=JSON.parse(v);if(p&&typeof p==='object')out[k]=v}catch(e){}}
+if(!Object.keys(out).length)throw new Error('empty');return{t:o.t,d:out}}
+function xApply(x){for(const [k,v] of Object.entries(x.d)){try{localStorage.setItem(k,v)}catch(e){}}
+PR=rd(PKEY)||{name:'',g:'m',title:'',voc:'',snd:1,last:{}};PR.last=PR.last||{};S=FRESH();S.snd=PR.snd!=null?PR.snd:1;hud()}
+const clearHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}};
+let XPEND=null;
+function xErr(e){return e&&e.message==='browser'?'Αυτός ο browser δεν μπορεί να ανοίξει τον κωδικό. Άνοιξε τον σύνδεσμο στον ίδιο browser που έπαιζες.':e&&e.message==='empty'?'Ο κωδικός δεν περιέχει πρόοδο.':'Ο κωδικός δεν είναι σωστός. Αντίγραψέ τον ξανά ολόκληρο.'}
+function xConfirm(x){leaveCourse();theme('');XPEND=x;const nm=(()=>{try{return JSON.parse(x.d[PKEY]||'{}').name||''}catch(e){return''}})();
+render(`<section class="band hero"><div class="narrowc"><h1>Μεταφορά προόδου</h1><p class="lead">Βρέθηκε πρόοδος${nm?' για '+esc(nm):''} από το παλιό site${x.t?' ('+esc(new Date(x.t).toLocaleDateString('el-GR'))+')':''}.</p>${hasData()?'<p><b>Προσοχή:</b> σε αυτή τη συσκευή υπάρχει ήδη πρόοδος εδώ. Αν συνεχίσεις, οι ενότητες του κωδικού θα αντικαταστήσουν τις τωρινές.</p>':''}<div class="row"><button class="btn gold" data-act="ximp">Μεταφορά τώρα</button><button class="btn ghost" data-act="xno">Όχι, άκυρο</button></div></div></section>`)}
+async function xBoot(){const h=location.hash;if(!/^#mkl-import=/.test(h))return false;clearHash();leaveCourse();theme('');
+try{const x=await xDecode(h);xConfirm(x)}catch(e){render(`<section class="band"><div class="narrowc"><h1 class="h">Η μεταφορά δεν έγινε</h1><p>${esc(xErr(e))}</p><div class="row"><button class="btn" data-act="xcode">Επικόλληση κωδικού</button><button class="btn ghost" data-act="hub">Συνέχεια χωρίς μεταφορά</button></div></div></section>`)}return true}
+function xCodePage(){leaveCourse();theme('');render(`<section class="band"><div class="narrowc">${PR.name?'<button class="btn ghost sm" data-act="hub">← Τάξεις</button>':'<button class="btn ghost sm" data-act="setup1">← Πίσω</button>'}<h1 class="h" style="margin-top:16px">Κωδικός μεταφοράς</h1><p>Επικόλλησε τον κωδικό ή τον σύνδεσμο που πήρες από το παλιό site της Ιστορίας.</p><label class="sr" for="xci">Κωδικός μεταφοράς</label><textarea id="xci" class="cpybox" rows="5" placeholder="Επικόλληση εδώ…"></textarea><p id="xmsg" class="muted" role="status"></p><div class="row"><button class="btn gold" data-act="xread">Συνέχεια</button></div></div></section>`);$('#xci').focus()}
+async function xMovePage(){leaveCourse();theme('');render(`<section class="band"><div class="narrowc"><button class="btn ghost sm" data-act="hub">← Τάξεις</button><h1 class="h" style="margin-top:16px">Η Ιστορία μετακόμισε</h1><p class="lead">Η νέα διεύθυνση είναι <b>${esc(MOVE.to.replace(/^https:\/\//,'').replace(/\/$/,''))}</b>. Πάτα το κουμπί και η πρόοδός σου θα περάσει εκεί με ένα κλικ.</p><div class="row"><button class="btn gold" data-act="xgo">Μεταφορά προόδου</button></div><details style="margin-top:18px"><summary>Θα παίζεις σε άλλη συσκευή ή άλλον browser;</summary><p>Αντίγραψε τον κωδικό, στείλ’ τον στον εαυτό σου και στο νέο site πάτα «Έχω κωδικό μεταφοράς».</p><div class="row"><button class="btn" data-act="xcopy">Αντιγραφή κωδικού</button></div><div id="cpy"></div></details><p class="muted" style="margin-top:18px">Η πρόοδος περνάει μέσα από τον σύνδεσμο και δεν στέλνεται πουθενά αλλού.</p></div></section>`)}
+const moveBand=()=>MOVE.on&&ONOLD?`<section class="band" style="padding-bottom:0"><div class="wrap"><div class="gcard" style="display:block;cursor:default"><b>Η Ιστορία μετακόμισε στο ${esc(MOVE.to.replace(/^https:\/\//,'').replace(/\/$/,''))}</b><small style="display:block;margin:6px 0 10px">Πάρε μαζί σου την πρόοδό σου με ένα κλικ.</small><button class="btn gold sm" data-act="xmove">Μεταφορά προόδου</button></div></div></section>`:'';
+const XACT={
+xmove:()=>xMovePage(),
+xgo:async(v,el)=>{el.disabled=true;el.textContent='Ετοιμασία…';try{location.href=MOVE.to+'#mkl-import='+await xExport()}catch(e){el.disabled=false;el.textContent='Μεταφορά προόδου';toast('Κάτι πήγε στραβά. Δοκίμασε την αντιγραφή κωδικού.')}},
+xcopy:async(v,el)=>{const c=await xExport(),box=()=>{$('#cpy').innerHTML='<p class="muted">Επίλεξε τον κωδικό και αντίγραψέ τον:</p><textarea class="cpybox" readonly></textarea>';const a=$('#cpy textarea');a.value=c;a.focus();a.select()};try{navigator.clipboard.writeText(c).then(()=>{el.textContent='Αντιγράφηκε!';toast('Ο κωδικός αντιγράφηκε')},box)}catch(e){box()}},
+xcode:()=>xCodePage(),
+setup1:()=>setup(true),
+xread:async()=>{const m=$('#xmsg');try{xConfirm(await xDecode($('#xci').value))}catch(e){m.textContent=xErr(e);shakeEl($('#xci'))}},
+ximp:()=>{if(!XPEND)return hub();xApply(XPEND);XPEND=null;sfx('win');hub();toast(PR.name?'Καλώς ήρθες πίσω, '+(PR.voc||PR.name)+'! Η πρόοδός σου μεταφέρθηκε.':'Η πρόοδος μεταφέρθηκε.')},
+xno:()=>{XPEND=null;hub()}};
 const CACHE={};let GSEL=null;
 const gradeOf=g=>GRADES.find(x=>x.g===g);
 const coursesOf=g=>MAN.filter(c=>c.g===g);
@@ -562,7 +602,7 @@ function theme(g){document.body.dataset.grade=g||'';document.documentElement.dat
 function leaveCourse(){stop();CID='';document.body.classList.add('inhub');document.title='Ιστορία Δημοτικού'}
 const bar=p=>`<span class="pbar" aria-hidden="true"><i style="width:${p}%"></i></span>`;
 function hub(){leaveCourse();theme('');if(!PR.name)return setup(true);const sk=allStreak();
-render(`<section class="band hero hubhero"><div class="wrap"><h1>${esc(PR.title||'Η Ιστορία μου')}</h1><button class="namebtn" data-act="setup">Δεν είσαι ${PR.g==='f'?'η':'ο'} ${esc(PR.name)}; Άλλαξε όνομα</button><p class="lead">Διάλεξε τάξη, μετά ενότητα, και παίξε τις αποστολές του βιβλίου. Κάθε αποστολή δίνει αστέρι, κάθε Μεγάλη μάχη χρυσό αστέρι.</p><div class="chips"><div class="chip2"><b>${sk}</b>${sk===1?'μέρα':'μέρες'} διάβασμα στη σειρά</div><div class="chip2"><b>${MAN.length}</b>ενότητες</div><div class="chip2"><b>${MAN.reduce((a,c)=>a+c.n,0)}</b>αποστολές</div></div></div></section>
+render(moveBand()+`<section class="band hero hubhero"><div class="wrap"><h1>${esc(PR.title||'Η Ιστορία μου')}</h1><button class="namebtn" data-act="setup">Δεν είσαι ${PR.g==='f'?'η':'ο'} ${esc(PR.name)}; Άλλαξε όνομα</button><p class="lead">Διάλεξε τάξη, μετά ενότητα, και παίξε τις αποστολές του βιβλίου. Κάθε αποστολή δίνει αστέρι, κάθε Μεγάλη μάχη χρυσό αστέρι.</p><div class="chips"><div class="chip2"><b>${sk}</b>${sk===1?'μέρα':'μέρες'} διάβασμα στη σειρά</div><div class="chip2"><b>${MAN.length}</b>ενότητες</div><div class="chip2"><b>${MAN.reduce((a,c)=>a+c.n,0)}</b>αποστολές</div></div></div></section>
 <section class="band"><div class="wrap"><h2>Οι τάξεις</h2><div class="grades">${GRADES.map(G=>{const cs=coursesOf(G.g),x=gstat(G.g),r=grank(G.g,x.xp);return cs.length?`<button class="gcard" data-act="grade" data-v="${G.g}" data-grade="${G.g}"><span class="gname">${esc(G.name)}</span><b>${esc(G.book)}</b><small>${esc(G.sub)}</small>${bar(x.pct)}<span class="gnum"><b>${x.pct}%</b> ολοκλήρωση · ★ ${x.st}/${x.n} · <span class="g">★</span> ${x.gd}/${x.n}</span><span class="gnum">${esc(r.name)} · ${x.xp} XP</span></button>`:`<div class="gcard soon" data-grade="${G.g}"><span class="gname">${esc(G.name)}</span><b>${esc(G.book)}</b><small>Έρχεται σύντομα</small></div>`}).join('')}</div></div></section>`+hubFoot())}
 function grade(g){g=+g;leaveCourse();GSEL=g;theme(g);const G=gradeOf(g),x=gstat(g),r=grank(g,x.xp),cs=coursesOf(g),lastId=PR.last[g],last=MAN.find(c=>c.id===lastId);
 const nxt=cs.find(c=>cstat(c).st<c.n)||cs.find(c=>cstat(c).gd<c.n);
@@ -599,12 +639,15 @@ match:v=>matchStart(v),msel,mpick,order:orderStart,opick,writing,dict,medals,res
 report,copyrep,newplayer,setup:()=>setup(false),
 rgroup:v=>{const nm=(GRP().find(g=>g[0]===v)||[,'Λάθη'])[1],list=pending().filter(x=>x.g===v).map(x=>x.q);if(list.length)startBattle({mode:'retry',title:'Λάθη · '+nm,list:shuffle(list).slice(0,30)})},
 nm:v=>showName(v),snd:()=>{S.snd=S.snd?0:1;PR.snd=S.snd;saveP();save();sfx('tap')},hub:()=>hub(),grade:v=>grade(v),course:v=>course(v)};
+Object.assign(ACT,XACT);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(!e.target.closest('#pop'))hidePop();return}if(b.dataset.act!=='nm')hidePop();const f=ACT[b.dataset.act];if(f)f(b.dataset.v,b)});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nf'){saveName();return}if(e.target.id==='tf'){const a=$('#ans');if(!a.value.trim()){shakeEl(a);a.focus();return}answer(a.value,$('#tf button'))}});
 document.addEventListener('change',e=>{if(e.target.name==='gg')setupPrev()});
 document.addEventListener('input',e=>{if(e.target.id==='nmi'){setupPrev();return}if(e.target.id==='tti'||e.target.id==='vci'){e.target.dataset.t='1';if(e.target.id==='tti')$('#tprev').textContent=e.target.value||'…';return}if(e.target.id==='dq')dlist(e.target.value);else if(e.target.dataset&&e.target.dataset.w!=null){S.w=S.w||{};S.w[e.target.dataset.w]=e.target.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();if(!B||!$('.battle'))return;if(e.target.tagName==='INPUT'&&!B.lock)return;if(e.key==='Enter'&&B.lock&&B.mode!=='speed'&&e.target.id!=='nx'){e.preventDefault();next();return}const k='1234'.indexOf(e.key);if(k>=0&&!B.lock&&(!B.typing||B.choice)){const bt=document.querySelectorAll('.opt')[k];if(bt&&!bt.disabled)answer(B.opts[k],bt)}});
-S.snd=PR.snd!=null?PR.snd:1;hud();hub();
+S.snd=PR.snd!=null?PR.snd:1;hud();
+if(MOVE.on&&ONOLD&&!hasData())location.replace(MOVE.to);
+else xBoot().then(done=>{if(!done)hub()});
 }
 </script>
 </body>
