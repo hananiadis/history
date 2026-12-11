@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ιστορία Δημοτικού</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Γραμματοσειρές self-hosted (SIL OFL, φάκελος fonts/): κανένα αίτημα σε τρίτους -->
+<link rel="preload" href="fonts/commissioner-greek-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/comfortaa-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/comfortaa-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/comfortaa-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/comfortaa-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/commissioner-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/commissioner-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/commissioner-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/commissioner-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/commissioner-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/commissioner-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/commissioner-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF,U+1F00-1FFF}
+@font-face{font-family:'Commissioner';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/commissioner-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 /* VOICE everyday learning game for an 8-year-old: warm, lively, clear working parts
    IDEA a black-figure Greek amphora: terracotta fields, black silhouettes, meander bands
@@ -167,7 +180,7 @@ input.good{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:
 .hintbox{font:700 20px Comfortaa,sans-serif;letter-spacing:.06em;color:var(--clay2);margin:10px 0 0;overflow-wrap:anywhere}
 .fb{border-radius:14px;padding:12px 16px;margin-top:14px;background:var(--bg);border:2px solid var(--line)}
 .fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.no{background:var(--nobg);border-color:var(--no)}
-.fb .x{display:block;margin-top:4px;font-size:15px}
+.fb .x{display:block;margin-top:4px;font-size:15px} .fb .rep{display:block;margin-top:8px;font-size:13px;color:var(--muted,#666)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
 .bar i{display:block;height:100%;background:var(--clay);transition:width .3s}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -442,6 +455,8 @@ const rid=String(q.id)[0]==='r';
 const info=B.mode==='test'?'<span class="muted">Οι σωστές απαντήσεις φαίνονται στο τέλος.</span>':`<span class="streak${B.streak>=3?' hot':''}">Σερί: ${B.streak}</span>`;
 render(`<section class="band battle"><div class="narrowc"><div class="bhead">${back()}<span class="pill">${esc(B.title)}</span><b class="cnt">${B.mode==='speed'?'<span id="tm">'+Math.max(0,Math.ceil((B.end-Date.now())/1000))+'</span> δευτ. · '+B.score+' σωστές':(B.i+1)+'/'+B.list.length}</b></div>${B.mode==='lesson'?bossHTML():B.mode==='speed'?'':`<div class="bar"><i style="width:${B.i/B.list.length*100}%"></i></div>`}<div class="qcard"><div class="qtop"><span class="qlab">${rid?C.ridq:q.t==='t'?'Σωστό ή λάθος;':'Ερώτηση '+(B.i+1)}</span>${info}</div><h2 class="q">${rid?'«'+esc(q.q)+'»':esc(q.q)}</h2>${q.q2?`<div id="clue2">${B.mode==='test'?'':'<button class="btn ghost sm" data-act="clue">Κι άλλο στοιχείο</button>'}</div>`:''}<div id="qbody">${B.typing?typeHTML():optsHTML(q)}</div><div id="fb" role="status" aria-live="polite"></div><button id="nx" class="btn primary hidden" data-act="next">Επόμενη</button></div></div></section>`);
 if(B.typing){const a=$('#ans');if(a&&matchMedia('(pointer:fine)').matches)a.focus({preventScroll:true})}}
+function repHref(q){const sub=`[MyKivos Learning] Λάθος σε ερώτηση · Ιστορία ${C.id||''} · ${q.id}`,body=`Γεια σας,\n\nνομίζω ότι υπάρχει λάθος σε αυτή την ερώτηση:\n\nΙστορία, ${C.id||''}\nΚωδικός: ${q.id}\nΕρώτηση: ${q.q}\nΣωστή απάντηση κατά την εφαρμογή: ${q.a}\nΣελίδα: ${location.href}\n\nΤι νομίζω ότι είναι λάθος:\n\n`;return 'mailto:info@mykivos.gr?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+function beacon(e){try{if(location.hostname==='history.mykivos.gr'&&navigator.sendBeacon)navigator.sendBeacon('https://learn.mykivos.gr/api/c',JSON.stringify(e))}catch(x){}}
 function answer(v,el){if(!B||B.lock)return;const q=B.list[B.i],typed=B.typing&&!B.choice;let ok,note='';
 if(typed){const r=check(v,q);ok=r.ok;note=r.note||''}else ok=v===q.a;
 B.lock=true;B.res.push({q,v,ok});if(q.l>=0){const st=S.ls[q.l]||(S.ls[q.l]=[0,0]);st[1]++;if(ok)st[0]++}
@@ -456,14 +471,14 @@ const inp=$('#ans');if(inp){inp.disabled=true;inp.classList.add(ok?'good':'bad')
 document.querySelectorAll('#qbody [data-act],#clue2 button').forEach(b=>b.disabled=true);
 if(q.q2&&!B.clue)$('#clue2').innerHTML='<p class="clue2">«'+esc(q.q2)+'»</p>';
 const pr=['Μπράβο!','Σωστά!','Τέλεια!',C.praise,'Υπέροχα!'];if(S.voc)pr.push('Μπράβο, '+S.voc+'!','Πολύ καλά, '+S.voc+'!');
-$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?pr[Math.floor(Math.random()*pr.length)]:'Όχι ακόμα.'}</b> ${ok?esc(note):'Σωστή απάντηση: <b>'+esc(q.a)+'</b>.'}${q.x?'<span class="x">'+esc(q.x)+'</span>':''}</div>`;
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?pr[Math.floor(Math.random()*pr.length)]:'Όχι ακόμα.'}</b> ${ok?esc(note):'Σωστή απάντηση: <b>'+esc(q.a)+'</b>.'}${q.x?'<span class="x">'+esc(q.x)+'</span>':''}<a class="rep" href="${repHref(q)}">Βρήκα λάθος</a></div>`;
 if(B.mode==='lesson')bossHit(ok);
 if(B.mode==='speed'){setTimeout(()=>{if(B&&B.mode==='speed'&&B.lock&&B.timer)next()},ok?500:1300);return}
 const nx=$('#nx');nx.classList.remove('hidden');nx.textContent=B.i===B.list.length-1?'Δες τα αποτελέσματα':'Επόμενη';nx.focus({preventScroll:true})}
 function bossHit(ok){const box=$('.boss');if(!box)return;const hp=Math.max(0,B.need-B.score);box.querySelector('.hp i').style.width=(hp/B.need*100)+'%';$('#hits').textContent=Math.min(B.score,B.need)+'/'+B.need;const d=box.querySelector('.disc');d.classList.remove('shake','lunge');void d.offsetWidth;d.classList.add(ok?'shake':'lunge');
 if(ok){sfx('hit');const f=document.createElement('span');f.className='dmg';f.textContent='−1';d.appendChild(f);setTimeout(()=>f.remove(),900);if(B.score===B.need){box.classList.add('down');setTimeout(()=>{toast('Νίκησες: '+L[B.lesson].boss+'!');sfx('win');confetti()},350)}}}
 function next(){if(!B||!B.lock)return;B.i++;if(B.mode==='speed'){if(Date.now()>=B.end)return finish();if(B.i>=B.list.length){B.list=shuffle(B.list);B.i=0}return showQ()}if(B.i>=B.list.length)finish();else showQ()}
-function finish(){if(B.timer){clearInterval(B.timer);B.timer=null}const tot=B.res.length,pct=tot?Math.round(B.score/tot*100):0,win=pct>=80,bad=B.res.filter(r=>!r.ok);LASTBAD=bad.map(r=>r.q);
+function finish(){if(B.timer){clearInterval(B.timer);B.timer=null}beacon({e:B.mode==='test'?'exam':B.mode==='retry'?'review':'mission',s:'history',g:C.g||0});const tot=B.res.length,pct=tot?Math.round(B.score/tot*100):0,win=pct>=80,bad=B.res.filter(r=>!r.ok);LASTBAD=bad.map(r=>r.q);
 let title='Τέλος γύρου!',msg=pct>=80?'Πολύ καλή δουλειά!':'Κάθε λάθος σε βοηθά να μάθεις. Ξαναδοκίμασε!';
 if(B.mode==='lesson'&&B.deep){const l=B.lesson;S.bestD[l]=Math.max(S.bestD[l]||0,pct);if(win){const first=!S.gold[l];S.gold[l]=1;if(first){addXP(80);badge('gold1')}title='Νίκησες στη Μεγάλη μάχη!';msg=first?'Κέρδισες το χρυσό αστέρι και 80 XP μπόνους!':'Το χρυσό αστέρι είναι ήδη δικό σου. Μπράβο!'}else{title='Η Μεγάλη μάχη θέλει κι άλλη προπόνηση…';msg='Χρειάζεσαι 80% για το χρυσό αστέρι. Διάβασε τις εξηγήσεις των λαθών παρακάτω και ξαναδοκίμασε!'}if(pct===100)badge('perfect');if(Object.keys(S.gold).length===N)badge('gold7')}
 else if(B.mode==='lesson'){const l=B.lesson;S.best[l]=Math.max(S.best[l]||0,pct);if(win){const first=!S.stars[l];S.stars[l]=1;if(first){addXP(50);badge('first')}title='Νίκησες: '+((L[l]||{}).boss||'')+'!';msg=first?'Κέρδισες το αστέρι της αποστολής και 50 XP μπόνους! Τώρα δοκίμασε τη Μεγάλη μάχη.':'Το αστέρι είναι ήδη δικό σου. Δοκίμασε τη Μεγάλη μάχη για το χρυσό!'}else{title='Ο αντίπαλος άντεξε…';msg='Χρειάζεσαι 80% για το αστέρι. Ξαναδιάβασε την ιστορία και δοκίμασε ξανά!'}if(pct===100)badge('perfect');if(Object.keys(S.stars).length===N)badge('all7')}
